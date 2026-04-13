@@ -122,3 +122,11 @@ small {
   font-size: 12px;
   margin-top: 4px;
 }
+.delete-btn{
+    background: #e74c3c;
+    color: white;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
