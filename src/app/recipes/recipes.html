@@ -1,0 +1,30 @@
+<div class="container">
+
+  <!-- LEFT SIDE -->
+  <div class="left">
+    <button class="btn btn-primary custom-btn" (click)="onNewRecipe()">New Recipe</button>
+   
+    <ul class="custom-list">
+      <li *ngFor="let recipe of recipes" (click)="onItemClick(recipe)"  [class.selected]="recipe === selectedRecipe">
+        <h2>{{ recipe.name }}</h2>
+        <p>{{ recipe.description }}</p>
+      </li>
+     
+    </ul>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="right">
+    <!-- <span>Please select a recipe!</span> -->
+    <app-add-edit-recipe *ngIf="isAddEdit" (recipeAdded)="onRecipeAdded($event)"  [recipe]="editingRecipe"></app-add-edit-recipe>
+  <ng-container *ngIf="!isAddEdit && selectedRecipe">
+    <app-recipe-detail [recipeSelected]="selectedRecipe" (editRecipe)="onEditRecipe($event)" (deleteRecipe)="onDeleteRecipe($event)"></app-recipe-detail>
+  </ng-container>
+
+  <!-- Default Message -->
+  <ng-container *ngIf="!isAddEdit && !selectedRecipe">
+    <p class="placeholder-text">Please select a recipe!</p>
+  </ng-container>
+  </div>
+
+</div>

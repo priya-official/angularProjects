@@ -1,0 +1,20 @@
+<div class="recipe-card">
+    <!-- <img src="" alt="Recipe Image" class="recipe-img"> -->
+
+    <h1 class="recipe-title">{{ recipeSelected?.name }}</h1>
+
+ <select class="custom-select" (change)="onAction($event)">
+  <option value="" disabled selected>Manage Recipe</option>
+  <option value="edit">Edit Recipe</option>
+  <option value="shopping">To Shopping List</option>
+  <option value="delete">Delete Recipe</option>
+</select>
+    <p class="recipe-desc">{{ recipeSelected?.description }}</p>
+
+    <ul class="ingredient-list">
+        <li *ngFor="let ingredient of recipeSelected?.ingredients">
+            {{ ingredient.name }} - {{ ingredient.amount }}
+        </li>
+    </ul>
+</div>
+

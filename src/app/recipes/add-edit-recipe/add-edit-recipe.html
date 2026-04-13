@@ -1,0 +1,92 @@
+<div class="form-container">
+  <form #form="ngForm" (ngSubmit)="onSubmit(form)">
+    <!-- Action Buttons -->
+    <div class="form-actions">
+      <button type="submit" class="btn save-btn" [disabled]="form.invalid">Save</button>
+      <button type="button" class="btn cancel-btn">Cancel</button>
+    </div>
+
+    <!-- Name -->
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input
+        id="name"
+        type="text"
+        placeholder="Enter name"
+        name="ingName"
+        [(ngModel)]="name"
+        #ingName="ngModel"
+        required
+      />
+    </div>
+    <small *ngIf="ingName.touched && ingName.invalid">Name is required</small>
+    <!-- Image URL -->
+    <!-- <div class="form-group">
+      <label for="image">Image URL</label>
+      <input id="image" type="text" placeholder="Enter image URL">
+    </div> -->
+
+    <!-- Description -->
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        rows="4"
+        placeholder="Enter description"
+        name="ingDesc"
+        [(ngModel)]="description"
+        #ingDesc="ngModel"
+        required
+      ></textarea>
+    </div>
+    <span>
+      <small *ngIf="ingDesc.touched && ingDesc.invalid">Description is required</small>
+    </span>
+    <div *ngFor="let ing of ingredients; let i = index" class="ingredient-row">
+      <!-- Ingredient Name -->
+      <div class="input-group">
+        <input
+          type="text"
+          placeholder="Enter ingredient name"
+          [name]="'ingredientName' + i"
+          [(ngModel)]="ing.name"
+          [ngModelOptions]="{ standalone: true }"
+          #ingredientName="ngModel"
+          required
+        />
+
+        <small *ngIf="ingredientName.touched && ingredientName.invalid">
+          Ingredient Name is required
+        </small>
+      </div>
+
+      <!-- Amount -->
+      <div class="input-group">
+        <input
+          class="amt"
+          type="text"
+          placeholder="Amount"
+          [name]="'ingredientAmount' + i"
+          [(ngModel)]="ing.amount"
+          [ngModelOptions]="{ standalone: true }"
+          #ingredientAmount="ngModel"
+          required
+        />
+
+        <small *ngIf="ingredientAmount.touched && ingredientAmount.invalid">
+          Amount is required
+        </small>
+      </div>
+
+      <!-- Delete Button -->
+      <button type="button" class="btn delete-btn" (click)="removeIngredient(i)">X</button>
+    </div>
+
+    <!-- Ingredient Button -->
+    <div class="ingredient-button">
+      <button type="button" class="btn ingredient-btn" (click)="addIngredient()">
+        Add Ingredient
+      </button>
+    </div>
+  </form>
+</div>

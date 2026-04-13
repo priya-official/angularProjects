@@ -1,0 +1,25 @@
+<form [formGroup]="shoppingForm" (ngSubmit)="addToCart()">
+    <span class="form-group">
+          <div class="field">
+            <label>Name</label>
+            <input type="text" formControlName="name" required>
+          </div>
+
+        <div class="field">
+            <label>Amount</label>
+            <input type="text" formControlName="amount" required>
+        </div>    
+    </span>
+        <div class="btn-group">
+        <button type="submit" class="btn add-btn" *ngIf="!updateFlag">Add</button>
+        <button type="submit" class="btn add-btn" *ngIf="updateFlag">Update</button>
+        <button type="button" class="btn delete-btn" (click)="deleteCart()" *ngIf="updateFlag">Delete</button>
+        <button type="reset"class="btn clear-btn" (click)="resetData()">Clear</button>
+        </div>
+        <hr>
+        <div class="shopping-list">
+            <ul >
+                <li *ngFor="let list of shoppingList ; index as i" (click)="editCart(i)">{{list.name}}({{list.amount}}) </li>
+            </ul>
+        </div>
+</form>
