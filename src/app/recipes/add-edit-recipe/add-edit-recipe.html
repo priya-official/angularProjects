@@ -2,7 +2,8 @@
   <form #form="ngForm" (ngSubmit)="onSubmit(form)">
     <!-- Action Buttons -->
     <div class="form-actions">
-      <button type="submit" class="btn save-btn" [disabled]="form.invalid">Save</button>
+      <button type="submit" class="btn save-btn" [disabled]="form.invalid" *ngIf="!recipe">Save</button>
+      <button type="submit" class="btn save-btn" [disabled]="form.invalid" *ngIf="recipe">Update</button>
       <button type="button" class="btn cancel-btn">Cancel</button>
     </div>
 
